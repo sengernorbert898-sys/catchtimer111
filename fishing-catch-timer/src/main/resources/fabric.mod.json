@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "fishingcatchtimer",
+  "version": "${version}",
+  "name": "Fishing Catch Timer",
+  "description": "A client-side fishing approach countdown, HUD and sound alert assistant.",
+  "authors": ["Fishing Catch Timer contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.fishingcatchtimer.FishingCatchTimerClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "fishingcatchtimer.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

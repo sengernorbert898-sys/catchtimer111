@@ -1,0 +1,13 @@
+{
+  "biteWindowSeconds": 2.5,
+  "warningSeconds": [
+    1.5,
+    0.5
+  ],
+  "visualAlerts": true,
+  "soundAlerts": true,
+  "soundVolume": 0.75,
+  "hudAnchor": "top_right",
+  "hudScale": 1.0,
+  "particleRadius": 7.0
+}

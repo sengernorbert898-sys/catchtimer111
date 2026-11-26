@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+# Lightweight bootstrap for this source bundle. It downloads the official Gradle
+# distribution on first run, then delegates to that Gradle installation.
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+VERSION="9.6"
+CACHE="${GRADLE_USER_HOME:-$HOME/.gradle}/fishing-catch-timer-bootstrap/gradle-$VERSION"
+if [ ! -x "$CACHE/bin/gradle" ]; then
+  mkdir -p "$(dirname "$CACHE")"
+  ZIP="$(dirname "$CACHE")/gradle-$VERSION-bin.zip"
+  URL="https://services.gradle.org/distributions/gradle-$VERSION-bin.zip"
+  echo "Downloading official Gradle $VERSION distribution..."
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL "$URL" -o "$ZIP"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "$ZIP" "$URL"
+  else
+    echo "Install curl or wget to bootstrap Gradle." >&2
+    exit 1
+  fi
+  TMP="$(dirname "$CACHE")/extract"
+  rm -rf "$TMP"
+  mkdir -p "$TMP"
+  unzip -q "$ZIP" -d "$TMP"
+  mv "$TMP/gradle-$VERSION" "$CACHE"
+  rm -rf "$TMP" "$ZIP"
+fi
+exec "$CACHE/bin/gradle" -p "$ROOT" "$@"
